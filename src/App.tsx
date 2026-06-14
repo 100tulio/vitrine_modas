@@ -169,7 +169,7 @@ function InfoTooltip({ text, title }: { text: string; title: string }) {
       </button>
 
       {open && (
-        <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-64 p-3.5 bg-[#2D2B3D] text-white rounded-xl shadow-xl text-xs leading-relaxed border border-stone-800 font-sans normal-case animate-fade-in text-left select-none pointer-events-none">
+        <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-56 sm:w-64 max-w-[calc(100vw-2rem)] p-3.5 bg-[#2D2B3D] text-white rounded-xl shadow-xl text-xs leading-relaxed border border-stone-800 font-sans normal-case animate-fade-in text-left select-none pointer-events-none">
           <p className="font-bold text-[#C8C2E8] mb-1 font-serif text-[12px] tracking-wide">{title}</p>
           <p className="text-[11px] text-stone-200 font-normal font-sans leading-relaxed">{text}</p>
           <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-[#2D2B3D]" />
@@ -1114,10 +1114,11 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF9F3] text-[#2D2B3D] font-sans antialiased flex flex-col justify-between">
       {/* Top Header */}
       <header id="main-header" className="header-gradient-border bg-white/85 backdrop-blur-lg shadow-[0_2px_24px_rgba(153,144,204,0.13)] sticky top-0 z-40 transition-shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-2">
+          {/* Linha 1: Logo + Controls */}
+          <div className="flex items-center justify-between gap-3">
           {/* Logo & Slogan */}
-          <div id="logo-block" className="flex items-center gap-3">
+          <div id="logo-block" className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
               <svg className="animate-spin-slow absolute inset-0 w-full h-full" viewBox="0 0 44 44" fill="none">
                 <circle cx="22" cy="22" r="20" stroke="#C8C2E8" strokeWidth="1.2" strokeDasharray="5 3.5" />
@@ -1126,26 +1127,46 @@ export default function App() {
                 <ShoppingBag className="w-5 h-5 text-white" strokeWidth={1.8} />
               </div>
             </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-[#2D2B3D] font-serif leading-none">
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-xl font-bold tracking-tight text-[#2D2B3D] font-serif leading-none truncate">
                 VITRINE MODAS
               </h1>
-              <p className="text-[10px] text-[#6B6B8A] italic mt-0.5">
+              <p className="text-[10px] text-[#6B6B8A] italic mt-0.5 hidden sm:block">
                 Vestimos sonhos com elegância e gerimos com inteligência.
               </p>
             </div>
           </div>
 
-          {/* Controls Room */}
-          <div id="controls-block" className="flex flex-wrap items-center gap-3">
-            {/* Year Selector Control */}
-            <div className="bg-[#FAF9F3] p-1 rounded-xl flex items-center shadow-inner border border-stone-200">
+            {/* User Profile & Logout Option */}
+            <div id="user-profile-menu" className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-col items-end hidden md:flex">
+                <span className="text-[11px] font-bold text-[#2D2B3D] truncate max-w-[140px]">{loggedUser}</span>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#9990CC]">Conectado</span>
+              </div>
+              <button
+                id="btn-logout"
+                onClick={() => {
+                  localStorage.removeItem("vitrine_is_logged_in");
+                  setIsLoggedIn(false);
+                }}
+                className="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1.5 rounded-lg border border-rose-200 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                title="Sair do Sistema"
+              >
+                <LogOut className="w-3.5 h-3.5 text-rose-600" />
+                <span className="hidden sm:inline">Sair</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Linha 2: Year selector (visível em todas as telas) */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <div className="bg-[#FAF9F3] p-1 rounded-xl flex items-center shadow-inner border border-stone-200 shrink-0">
               {resumoAnual.anos.map((yr) => (
                 <button
                   key={yr}
                   id={`btn-year-${yr}`}
                   onClick={() => setSelectedYear(String(yr))}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all duration-200 ${
+                  className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 whitespace-nowrap ${
                     selectedYear === String(yr)
                       ? "bg-white text-[#2D2B3D] shadow-sm font-bold"
                       : "text-[#6B6B8A] hover:text-[#2D2B3D]"
@@ -1157,7 +1178,7 @@ export default function App() {
               <button
                 id="btn-year-todos"
                 onClick={() => setSelectedYear("Todos")}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all duration-200 ${
+                className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 whitespace-nowrap ${
                   selectedYear === "Todos"
                     ? "bg-[#9990CC] text-white shadow-sm font-bold"
                     : "text-[#6B6B8A] hover:text-[#2D2B3D]"
@@ -1166,61 +1187,41 @@ export default function App() {
                 Todos
               </button>
             </div>
-
-            {/* Academic Badge */}
-            <span id="badge-puc" className="bg-[#EAE7F5] text-[#2D2B3D] text-[10px] tracking-wider font-semibold uppercase px-3 py-1.5 rounded-full border border-[#C8C2E8] hidden sm:inline-block">
+            <span id="badge-puc" className="bg-[#EAE7F5] text-[#2D2B3D] text-[10px] tracking-wider font-semibold uppercase px-3 py-1.5 rounded-full border border-[#C8C2E8] hidden sm:inline-block whitespace-nowrap shrink-0">
               PUC Goiás 2025
             </span>
-
-            {/* User Profile & Logout Option */}
-            <div id="user-profile-menu" className="flex items-center gap-2.5 pl-3 border-l border-stone-200">
-              <div className="flex flex-col items-end hidden md:flex">
-                <span className="text-[11px] font-bold text-[#2D2B3D] truncate max-w-[140px]">{loggedUser}</span>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-[#9990CC]">Conectado</span>
-              </div>
-              <button
-                id="btn-logout"
-                onClick={() => {
-                  localStorage.removeItem("vitrine_is_logged_in");
-                  setIsLoggedIn(false);
-                }}
-                className="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1.5 rounded-lg border border-rose-200 transition-all duration-200 cursor-pointer text-nowrap"
-                title="Sair do Sistema"
-              >
-                <LogOut className="w-3.5 h-3.5 text-rose-600" />
-                <span>Sair</span>
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Dynamic Navigation Tabs */}
         <div id="tabs-navigation" className="border-t border-stone-100/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-1 py-2.5 overflow-x-auto no-scrollbar" aria-label="Tabs">
-              {([
-                { id: "overview",   label: "Visão Geral",      icon: <LayoutDashboard className="w-3.5 h-3.5" /> },
-                { id: "finance",    label: "Financeiro",        icon: <LineChartIcon   className="w-3.5 h-3.5" /> },
-                { id: "customers",  label: "Clientes & NPS",   icon: <Users           className="w-3.5 h-3.5" /> },
-                { id: "inventory",  label: "Estoque",           icon: <Package         className="w-3.5 h-3.5" /> },
-                { id: "sales",      label: "Vendedores",        icon: <Award           className="w-3.5 h-3.5" /> },
-                { id: "insights",   label: "Análise Gerencial", icon: <Lightbulb       className="w-3.5 h-3.5" /> },
-              ] as { id: string; label: string; icon: React.ReactNode }[]).map((tab) => (
-                <button
-                  key={tab.id}
-                  id={`tab-link-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
-                    activeTab === tab.id
-                      ? "bg-[#9990CC] text-white shadow-md shadow-[#9990CC]/30"
-                      : "text-[#6B6B8A] hover:bg-[#EAE7F5] hover:text-[#2D2B3D]"
-                  }`}
-                >
-                  {tab.icon}
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
+            <div className="tabs-nav-wrapper">
+              <nav className="flex items-center gap-1 py-2 overflow-x-auto no-scrollbar pr-10" aria-label="Tabs">
+                {([
+                  { id: "overview",   label: "Visão Geral",      icon: <LayoutDashboard className="w-3.5 h-3.5" /> },
+                  { id: "finance",    label: "Financeiro",        icon: <LineChartIcon   className="w-3.5 h-3.5" /> },
+                  { id: "customers",  label: "Clientes & NPS",   icon: <Users           className="w-3.5 h-3.5" /> },
+                  { id: "inventory",  label: "Estoque",           icon: <Package         className="w-3.5 h-3.5" /> },
+                  { id: "sales",      label: "Vendedores",        icon: <Award           className="w-3.5 h-3.5" /> },
+                  { id: "insights",   label: "Análise",           icon: <Lightbulb       className="w-3.5 h-3.5" /> },
+                ] as { id: string; label: string; icon: React.ReactNode }[]).map((tab) => (
+                  <button
+                    key={tab.id}
+                    id={`tab-link-${tab.id}`}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0 ${
+                      activeTab === tab.id
+                        ? "bg-[#9990CC] text-white shadow-md shadow-[#9990CC]/30"
+                        : "text-[#6B6B8A] hover:bg-[#EAE7F5] hover:text-[#2D2B3D]"
+                    }`}
+                  >
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
           </div>
         </div>
       </header>
@@ -1267,7 +1268,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="my-3">
-                  <h3 className="text-3xl sm:text-4xl font-black font-serif text-[#2D2B3D] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black font-serif text-[#2D2B3D] tracking-tight">
                     {formatBRL(getFaturamento())}
                   </h3>
                 </div>
@@ -1310,7 +1311,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="my-3">
-                  <h3 className="text-3xl sm:text-4xl font-black font-serif text-[#2D2B3D] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black font-serif text-[#2D2B3D] tracking-tight">
                     {formatBRL(getLucroLiquido())}
                   </h3>
                 </div>
@@ -1339,7 +1340,7 @@ export default function App() {
               </div>
 
               {/* Card 3: Evolução do Faturamento (Bento 3-Col Tall Box) */}
-              <div className="bento-card p-6 lg:col-span-3 flex flex-col justify-between min-h-[460px]">
+              <div className="bento-card p-6 lg:col-span-3 flex flex-col justify-between min-h-0 lg:min-h-[460px]">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Evolução do Faturamento</h3>
@@ -1347,13 +1348,13 @@ export default function App() {
                   </div>
                   <TrendingUp className="text-[#9990CC] w-5 h-5" />
                 </div>
-                <div className="h-80 relative w-full">
+                <div className="h-48 sm:h-64 lg:h-80 relative w-full">
                   <canvas ref={revenueChartRef} id="revenueChart"></canvas>
                 </div>
               </div>
 
               {/* Card 4: NPS Score (Bento 1-Col Tall Box - Aligns exactly with Card 3) */}
-              <div id="kpi-nps-score" className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3] flex flex-col justify-between min-h-[460px]">
+              <div id="kpi-nps-score" className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3] flex flex-col justify-between min-h-0 lg:min-h-[460px]">
                 <div>
                   <div className="flex items-center justify-between text-[#6B6B8A] mb-4">
                     <span className="text-xs font-bold uppercase tracking-widest text-[#2D2B3D]/80 flex items-center">
@@ -1422,7 +1423,7 @@ export default function App() {
               </div>
 
               {/* Card 5: Mix de Categorias (Bento 2-Col Medium Box) */}
-              <div className="bento-card p-6 lg:col-span-2 flex flex-col justify-between min-h-[410px]">
+              <div className="bento-card p-6 lg:col-span-2 flex flex-col justify-between min-h-0 lg:min-h-[410px]">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Mix de Categorias</h3>
@@ -1430,7 +1431,7 @@ export default function App() {
                   </div>
                   <Package className="text-[#9990CC] w-5 h-5" />
                 </div>
-                <div className="h-56 relative w-full">
+                <div className="h-40 sm:h-48 lg:h-56 relative w-full">
                   <canvas ref={mixChartRef} id="categoryChart"></canvas>
                 </div>
                 <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] pt-3 border-t border-stone-100">
@@ -1444,7 +1445,7 @@ export default function App() {
               </div>
 
               {/* Card 6: Clientes Ativos (Bento 1-Col Medium Box) */}
-              <div id="kpi-clientes-ativos" className="bento-card p-6 flex flex-col justify-between min-h-[410px]">
+              <div id="kpi-clientes-ativos" className="bento-card p-6 flex flex-col justify-between min-h-0 lg:min-h-[410px]">
                 <div className="flex items-center justify-between text-[#6B6B8A]">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#2D2B3D]/80 flex items-center">
                     Clientes Ativos
@@ -1485,7 +1486,7 @@ export default function App() {
               </div>
 
               {/* Card 7: Ticket Médio (Bento 1-Col Medium Box) */}
-              <div id="kpi-ticket-medio" className="bento-card p-6 flex flex-col justify-between min-h-[410px]">
+              <div id="kpi-ticket-medio" className="bento-card p-6 flex flex-col justify-between min-h-0 lg:min-h-[410px]">
                 <div className="flex items-center justify-between text-[#6B6B8A]">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#2D2B3D]/80 flex items-center">
                     Ticket Médio
@@ -1531,7 +1532,7 @@ export default function App() {
                   <Calendar className="text-[#D4A8C0] w-5 h-5" />
                   Linha do Tempo de Crescimento e Marcos Históricos
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
                   {marcosHistoricos.map((marco) => (
                     <div 
                       key={marco.ano}
@@ -1653,7 +1654,7 @@ export default function App() {
                 </div>
                 <Percent className="text-[#9990CC] w-5 h-5" />
               </div>
-              <div className="h-80 relative w-full">
+              <div className="h-48 sm:h-64 lg:h-80 relative w-full">
                 <canvas ref={doubleLineChartRef} id="financeDoubleLineChart"></canvas>
               </div>
             </div>
@@ -1670,7 +1671,7 @@ export default function App() {
                 </span>
               </div>
               
-              <div className="overflow-x-auto no-scrollbar">
+              <div className="table-scroll">
                 <table className="min-w-full text-left font-sans text-sm">
                   <thead>
                     <tr className="bg-[#FAF9F3]/60 text-[#2D2B3D] border-b border-stone-200/60 text-xs tracking-wider uppercase font-semibold">
@@ -1815,7 +1816,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Evolução Histórica do NPS (2021-2025)</h3>
                   <p className="text-xs text-[#6B6B8A]">Monitoria contínua de satisfação do cliente boutique</p>
                 </div>
-                <div className="h-64 relative w-full">
+                <div className="h-40 sm:h-52 lg:h-64 relative w-full">
                   <canvas ref={npsEvolutionChartRef} id="npsEvolutionChart"></canvas>
                 </div>
                 <div className="mt-4 flex flex-wrap justify-between gap-2 text-[10px] font-bold text-[#6B6B8A] uppercase tracking-wider pt-3 border-t border-stone-100">
@@ -1831,7 +1832,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">NPS Breakdown (Categoria de Clientes)</h3>
                   <p className="text-xs text-[#6B6B8A]">Proporção histórica de promotores, neutros e detratores (%)</p>
                 </div>
-                <div className="h-64 relative w-full">
+                <div className="h-40 sm:h-52 lg:h-64 relative w-full">
                   <canvas ref={npsBreakdownChartRef} id="npsBreakdownChart"></canvas>
                 </div>
               </div>
@@ -1901,7 +1902,7 @@ export default function App() {
                 <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Tabela Consolidada de Clientes e Satisfação</h3>
                 <p className="text-xs text-[#6B6B8A]">Informações de retenção, NPS e performance de carteira por ano</p>
               </div>
-              <div className="overflow-x-auto no-scrollbar">
+              <div className="table-scroll">
                 <table className="min-w-full text-left font-sans text-sm">
                   <thead>
                     <tr className="bg-[#FAF9F3]/60 text-[#2D2B3D] border-b border-stone-200/60 text-xs tracking-wider uppercase font-semibold">
@@ -2007,7 +2008,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Compras para Reposição vs CMV Anual</h3>
                   <p className="text-xs text-[#6B6B8A]">Monitoria de equilíbrio de compra vs custo de saída</p>
                 </div>
-                <div className="h-64 relative w-full">
+                <div className="h-40 sm:h-52 lg:h-64 relative w-full">
                   <canvas ref={purchaseCmvChartRef} id="purchaseCmvChart"></canvas>
                 </div>
               </div>
@@ -2018,7 +2019,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Evolução de Velocidade (Giro de Estoque)</h3>
                   <p className="text-xs text-[#6B6B8A]">Número de vezes que o estoque girou ao ano</p>
                 </div>
-                <div className="h-64 relative w-full">
+                <div className="h-40 sm:h-52 lg:h-64 relative w-full">
                   <canvas ref={stockTurnoverChartRef} id="stockTurnoverChart"></canvas>
                 </div>
               </div>
@@ -2031,7 +2032,7 @@ export default function App() {
                 <p className="text-xs text-[#6B6B8A]">Histórico evolutivo de inventário da boutique de modas</p>
               </div>
               
-              <div className="overflow-x-auto no-scrollbar">
+              <div className="table-scroll">
                 <table className="min-w-full text-left font-sans text-sm">
                   <thead>
                     <tr className="bg-[#FAF9F3]/60 text-[#2D2B3D] border-b border-stone-200/60 text-xs tracking-wider uppercase font-semibold">
@@ -2106,7 +2107,7 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
                 {/* 1st Place */}
-                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3]/60 flex items-center justify-between gap-4 border-l-[4px] border-[#7DBFA0]">
+                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3]/60 flex items-center justify-between gap-2 sm:gap-4 border-l-[4px] border-[#7DBFA0]">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-[#7DBFA0]/15 flex items-center justify-center text-[#7DBFA0] font-black text-lg border border-[#7DBFA0]/30 shadow-inner font-serif">
                       1º
@@ -2125,7 +2126,7 @@ export default function App() {
                 </div>
 
                 {/* 2nd Place */}
-                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#EAE7F5]/20 flex items-center justify-between gap-4 border-l-[4px] border-[#9990CC]">
+                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#EAE7F5]/20 flex items-center justify-between gap-2 sm:gap-4 border-l-[4px] border-[#9990CC]">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-[#9990CC]/15 flex items-center justify-center text-[#9990CC] font-black text-lg border border-[#9990CC]/30 shadow-inner font-serif">
                       2º
@@ -2144,7 +2145,7 @@ export default function App() {
                 </div>
 
                 {/* 3rd Place */}
-                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3]/40 flex items-center justify-between gap-4 border-l-[4px] border-[#C8C2E8]">
+                <div className="bento-card p-6 bg-gradient-to-br from-white to-[#FAF9F3]/40 flex items-center justify-between gap-2 sm:gap-4 border-l-[4px] border-[#C8C2E8]">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-[#C8C2E8]/15 flex items-center justify-center text-[#9990CC] font-black text-lg border border-[#C8C2E8]/30 shadow-inner font-serif">
                       3º
@@ -2174,7 +2175,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Ranking de Vendas do Ano</h3>
                   <p className="text-xs text-[#6B6B8A]">Total de vendas e faturamento em BRL por vendedor</p>
                 </div>
-                <div className="h-72 relative w-full">
+                <div className="h-44 sm:h-56 lg:h-72 relative w-full">
                   <canvas ref={vendorRankingChartRef} id="vendorRankingChart"></canvas>
                 </div>
               </div>
@@ -2185,7 +2186,7 @@ export default function App() {
                   <h3 className="text-lg font-bold font-serif text-[#2D2B3D]">Evolução Individual de Consultores (2021-2025)</h3>
                   <p className="text-xs text-[#6B6B8A]">Trajetória de crescimento e contribuição para a marca</p>
                 </div>
-                <div className="h-72 relative w-full">
+                <div className="h-44 sm:h-56 lg:h-72 relative w-full">
                   <canvas ref={vendorEvolutionChartRef} id="vendorEvolutionChart"></canvas>
                 </div>
               </div>
@@ -2204,7 +2205,7 @@ export default function App() {
                 </span>
               </div>
               
-              <div className="overflow-x-auto no-scrollbar">
+              <div className="table-scroll">
                 <table className="min-w-full text-left font-sans text-sm">
                   <thead>
                     <tr className="bg-[#FAF9F3]/60 text-[#2D2B3D] border-b border-stone-200/60 text-xs tracking-wider uppercase font-semibold">
@@ -2407,7 +2408,7 @@ export default function App() {
                         key={strat.id}
                         id={`btn-strat-${strat.id}`}
                         onClick={() => setSelectedStrategy(strat.id)}
-                        className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between h-36 ${
+                        className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[120px] ${
                           selectedStrategy === strat.id
                             ? "bg-white border-[#9990CC] ring-2 ring-[#C8C2E8]/20 shadow-sm"
                             : "bg-white border-stone-200/60 hover:border-[#9990CC]/50"

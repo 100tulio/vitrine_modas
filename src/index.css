@@ -125,3 +125,47 @@ body {
 .progress-fill {
   transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* ─── Tabs — fade indicator de scroll horizontal ─────────────────── */
+.tabs-nav-wrapper {
+  position: relative;
+}
+.tabs-nav-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.92));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Tabelas — scrollbar visível em mobile, oculta em desktop ───── */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 1024px) {
+  .table-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .table-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .table-scroll::-webkit-scrollbar {
+    height: 4px;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    background: #FAF9F3;
+    border-radius: 2px;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: #C8C2E8;
+    border-radius: 2px;
+  }
+}
