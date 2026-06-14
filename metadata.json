@@ -1,0 +1,6 @@
+{
+  "name": "Vitrine Modas",
+  "description": "Dashboard de Indicadores Gerenciais completo para a boutique Vitrine Modas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

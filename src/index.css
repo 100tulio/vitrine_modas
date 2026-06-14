@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-primary: #C8C2E8;
+  --color-lavender-dark: #9990CC;
+  --color-lavender-light: #EAE7F5;
+  --color-cream: #F0EDD8;
+  --color-cream-light: #FAF9F3;
+  --color-dark: #2D2B3D;
+  --color-gray: #6B6B8A;
+  --color-mint: #7DBFA0;
+  --color-rose: #D4A8C0;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ─── Background mesh gradient ─────────────────────────────────── */
+body {
+  background:
+    radial-gradient(ellipse 80% 55% at 8% 28%, rgba(200, 194, 232, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 60% at 92% 12%, rgba(212, 168, 192, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 45% at 55% 98%, rgba(125, 191, 160, 0.08) 0%, transparent 60%),
+    #FAF9F3;
+  min-height: 100vh;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Utility animation classes ─────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.21, 1.02, 0.43, 1.01) forwards;
+}
+
+.animate-float {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+/* ─── Bento card — glass morphism elevado ───────────────────────── */
+.bento-card {
+  background: linear-gradient(145deg, #ffffff 0%, rgba(234, 231, 245, 0.12) 100%);
+  border: 1px solid rgba(200, 194, 232, 0.32);
+  box-shadow:
+    0 1px 2px  rgba(153, 144, 204, 0.04),
+    0 4px 20px -2px rgba(153, 144, 204, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 1.5rem;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px  rgba(153, 144, 204, 0.06),
+    0 14px 40px -4px rgba(153, 144, 204, 0.18),
+    0 6px 18px -2px rgba(153, 144, 204, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  border-color: rgba(153, 144, 204, 0.50);
+}
+
+/* ─── Accent border helpers ─────────────────────────────────────── */
+.card-accent-lavender { border-left: 3px solid #9990CC; }
+.card-accent-mint     { border-left: 3px solid #7DBFA0; }
+.card-accent-rose     { border-left: 3px solid #D4A8C0; }
+
+/* ─── Login decorative SVG pattern ──────────────────────────────── */
+.login-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ─── Header gradient border ─────────────────────────────────────── */
+.header-gradient-border {
+  border-top: 3px solid transparent;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(90deg, #9990CC 0%, #C8C2E8 50%, #D4A8C0 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ─── Progress bar animated fill ────────────────────────────────── */
+.progress-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
